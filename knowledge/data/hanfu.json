@@ -1,0 +1,35 @@
+{
+  "topic_id": "hanfu",
+  "canonical_topic": "汉服",
+  "aliases": ["汉服", "汉服文化", "传统服饰", "华服", "hanfu", "han clothing"],
+  "dynasty_or_period": "形制跨汉、唐、宋、明等朝代；现代汉服复兴始于21世纪初",
+  "region": "中国汉族聚居区及海外华人社群",
+  "summary": "汉服是汉族传统服饰体系的现代统称，以交领右衽、系带隐扣、褒衣广袖等为典型特征，不同朝代形制各异。",
+  "facts": [
+    {"id": "hanfu_f1", "statement": "汉服是汉族传统服饰体系的现代统称，并非特指汉朝服装。", "source_ids": ["hanfu_s1"], "confidence": 0.95},
+    {"id": "hanfu_f2", "statement": "交领右衽是汉服最典型的结构特征之一，即衣襟向右掩，形成“y”字形领口。", "source_ids": ["hanfu_s2"], "confidence": 0.9},
+    {"id": "hanfu_f3", "statement": "汉服形制随朝代演变：汉制常见曲裾、直裾；唐制有圆领袍、齐胸襦裙；宋制常见褙子；明制有袄裙、马面裙。", "source_ids": ["hanfu_s2", "hanfu_s3"], "confidence": 0.9},
+    {"id": "hanfu_f4", "statement": "清初剃发易服政策使汉族传统服饰的日常传承受到中断，现代汉服运动在21世纪初兴起。", "source_ids": ["hanfu_s1"], "confidence": 0.85},
+    {"id": "hanfu_f5", "statement": "汉服强调平面裁剪、系带固定与层次穿搭，与西式立体裁剪的服装结构不同。", "source_ids": ["hanfu_s2"], "confidence": 0.85}
+  ],
+  "sources": [
+    {"id": "hanfu_s1", "title": "Encyclopaedia Britannica: Hanfu", "url": "https://www.britannica.com/topic/hanfu", "license": "citation-only", "credibility": "B"},
+    {"id": "hanfu_s2", "title": "中国丝绸博物馆：中国传统服饰研究", "url": "https://www.chinasilkmuseum.com/", "license": "citation-only", "credibility": "A"},
+    {"id": "hanfu_s3", "title": "The Metropolitan Museum of Art: Chinese Dress", "url": "https://www.metmuseum.org/toah/hd/cdrs/hd_cdrs.htm", "license": "citation-only", "credibility": "A"}
+  ],
+  "terminology": [
+    {"term": "交领右衽", "pinyin": "jiāo lǐng yòu rèn", "meaning": "衣领交叠、衣襟向右掩的传统服饰结构。", "avoid": ["左衽（通常用于丧服或非汉族服饰语境）"]},
+    {"term": "马面裙", "pinyin": "mǎ miàn qún", "meaning": "明代常见裙式，前后有平整裙门，两侧打褶。", "avoid": []},
+    {"term": "褙子", "pinyin": "bèi zi", "meaning": "宋代常见的直领对襟长衣。", "avoid": []}
+  ],
+  "misconceptions": [
+    "汉服不等于汉朝服装，也不等于所有中国古代服装。",
+    "汉服不是影楼装或古装剧戏服，后者常混搭不同朝代与虚构元素。",
+    "汉服与和服、韩服有文化交流关系，但形制与结构不同，不能混为一谈。"
+  ],
+  "visual_motifs": ["交领右衽", "宽袖", "系带", "马面裙褶裥", "织锦纹样", "中式庭院", "团扇"],
+  "forbidden_visuals": ["和服", "韩服", "清宫剧旗装混搭", "影楼塑料头饰", "左衽作为正常礼服", "现代拉链与西式翻领"],
+  "taboos": ["不得把汉服与和服、韩服混同", "不得使用清代剃发易服后的典型官服作为汉服代表"],
+  "bgm_mood": "典雅、舒展、古意",
+  "review_status": "curated"
+}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}登录 — 中国文化短视频创作系统{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <div class="auth-logo">
+        <span class="icon">&#x1F3F0;</span>
+        <h2>中国文化短视频创作系统</h2>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-msg flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form class="auth-form" method="POST" action="{{ url_for('auth.login') }}">
+        <div class="form-group">
+            <label for="username">用户名</label>
+            <input type="text" id="username" name="username"
+                   placeholder="请输入用户名"
+                   value="{{ username or '' }}"
+                   maxlength="30" required autofocus />
+        </div>
+        <div class="form-group">
+            <label for="password">密码</label>
+            <input type="password" id="password" name="password"
+                   placeholder="请输入密码"
+                   maxlength="50" required />
+        </div>
+        <div class="form-group captcha-group">
+            <label for="captcha">验证码</label>
+            <div class="captcha-row">
+                <input type="text" id="captcha" name="captcha"
+                       placeholder="请输入验证码"
+                       maxlength="4" autocomplete="off"
+                       required />
+                <img class="captcha-img" id="captcha-img"
+                     src="{{ url_for('auth.captcha_image') }}"
+                     alt="验证码"
+                     title="点击刷新验证码"
+                     onclick="refreshCaptcha()" />
+            </div>
+        </div>
+        <button type="submit" class="btn-auth">登 录</button>
+    </form>
+
+    <div class="auth-footer">
+        还没有账号？<a href="{{ url_for('auth.register') }}">立即注册</a>
+    </div>
+</div>
+
+<script>
+function refreshCaptcha() {
+    var img = document.getElementById('captcha-img');
+    img.src = '{{ url_for("auth.captcha_refresh") }}?t=' + new Date().getTime();
+    document.getElementById('captcha').value = '';
+    document.getElementById('captcha').focus();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{
+  "topic_id": "porcelain",
+  "canonical_topic": "中国瓷器",
+  "aliases": ["瓷器", "中国瓷器", "陶瓷", "青花瓷", "景德镇", "porcelain", "chinese porcelain", "ceramics"],
+  "dynasty_or_period": "原始瓷可追溯至商代；东汉成熟青瓷；唐宋元明清持续发展",
+  "region": "江西景德镇、浙江龙泉、河北定窑、河南汝窑等地",
+  "summary": "中国瓷器以高岭土胎体、高温釉烧为特征，青瓷、白瓷、青花、彩瓷等构成丰富谱系，并通过海上贸易影响世界。",
+  "facts": [
+    {"id": "porcelain_f1", "statement": "中国是世界上最早发明瓷器的国家之一，商代已出现原始瓷，东汉时期成熟青瓷出现。", "source_ids": ["porcelain_s1", "porcelain_s2"], "confidence": 0.9},
+    {"id": "porcelain_f2", "statement": "景德镇自宋代以来逐渐成为中国重要的瓷业中心，元代青花瓷趋于成熟。", "source_ids": ["porcelain_s2", "porcelain_s3"], "confidence": 0.9},
+    {"id": "porcelain_f3", "statement": "宋代五大名窑通常指汝、官、哥、钧、定窑。", "source_ids": ["porcelain_s2"], "confidence": 0.85},
+    {"id": "porcelain_f4", "statement": "青花瓷以钴料在胎上绘画，罩透明釉后高温烧成，呈现蓝白相间的效果。", "source_ids": ["porcelain_s3"], "confidence": 0.95},
+    {"id": "porcelain_f5", "statement": "中国瓷器通过海上丝绸之路大量外销，对东南亚、中东与欧洲陶瓷产生深远影响。", "source_ids": ["porcelain_s1", "porcelain_s3"], "confidence": 0.9}
+  ],
+  "sources": [
+    {"id": "porcelain_s1", "title": "The Metropolitan Museum of Art: Chinese Ceramics", "url": "https://www.metmuseum.org/toah/hd/porc/hd_porc.htm", "license": "citation-only", "credibility": "A"},
+    {"id": "porcelain_s2", "title": "Encyclopaedia Britannica: Chinese pottery", "url": "https://www.britannica.com/art/Chinese-pottery", "license": "citation-only", "credibility": "A"},
+    {"id": "porcelain_s3", "title": "The British Museum: Chinese porcelain", "url": "https://www.britishmuseum.org/collection/galleries/chinese-ceramics", "license": "citation-only", "credibility": "A"}
+  ],
+  "terminology": [
+    {"term": "青花", "pinyin": "qīng huā", "meaning": "以钴料绘于胎体、罩釉高温烧成的蓝白瓷器。", "avoid": []},
+    {"term": "釉里红", "pinyin": "yòu lǐ hóng", "meaning": "以铜红料在釉下绘制的瓷器品种，烧成难度高。", "avoid": []},
+    {"term": "五大名窑", "pinyin": "wǔ dà míng yáo", "meaning": "通常指汝、官、哥、钧、定五个宋代名窑。", "avoid": []}
+  ],
+  "misconceptions": [
+    "青花瓷并非明代才开始，元代已成熟；也不等于所有中国瓷器。",
+    "日本有田烧、荷兰代尔夫特蓝陶受中国瓷器影响，但不是中国瓷器。",
+    "“China”与瓷器同词是语言现象，不能据此编造具体历史事件。"
+  ],
+  "visual_motifs": ["青花缠枝莲", "拉坯", "窑火", "釉面开片", "景德镇窑房", "梅瓶", "海上商船"],
+  "forbidden_visuals": ["日本有田烧", "荷兰代尔夫特蓝陶", "现代贴花工业瓷", "把青花绘成卡通图案", "非中国纹样冒充传统纹样"],
+  "taboos": ["不得把日本、荷兰陶瓷当作中国瓷器", "不得编造具体窑口年代或拍卖价格"],
+  "bgm_mood": "温润、窑火、匠心",
+  "review_status": "curated"
+}

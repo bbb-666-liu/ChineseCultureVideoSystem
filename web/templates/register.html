@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}注册 — 中国文化短视频创作系统{% endblock %}
+
+{% block content %}
+<div class="auth-card" style="width:440px;">
+    <div class="auth-logo">
+        <span class="icon">&#x1F3F0;</span>
+        <h2>创建新账号</h2>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-msg flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form class="auth-form" method="POST" action="{{ url_for('auth.register') }}">
+        <div class="form-group">
+            <label for="username">用户名</label>
+            <input type="text" id="username" name="username"
+                   placeholder="2-30 个字符"
+                   value="{{ username or '' }}"
+                   maxlength="30" required autofocus />
+        </div>
+        <div class="form-group">
+            <label for="phone">手机号</label>
+            <div style="display:flex; gap:8px;">
+                <input type="text" id="phone" name="phone"
+                       placeholder="请输入手机号"
+                       value="{{ phone or '' }}"
+                       maxlength="11" pattern="[0-9]{11}" required
+                       style="flex:1;" />
+                <button type="button" class="btn-send-code" id="sendCodeBtn" onclick="sendVerifyCode()">发送验证码</button>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="smsCode">短信验证码</label>
+            <input type="text" id="smsCode" name="sms_code"
+                   placeholder="请输入手机收到的4位验证码"
+                   maxlength="4" pattern="[0-9]{4}" required />
+        </div>
+        <div class="form-group">
+            <label for="password">密码</label>
+            <input type="password" id="password" name="password"
+                   placeholder="至少 6 位"
+                   maxlength="50" required />
+        </div>
+        <div class="form-group">
+            <label for="password2">确认密码</label>
+            <input type="password" id="password2" name="password2"
+                   placeholder="再次输入密码"
+                   maxlength="50" required />
+        </div>
+        <button type="submit" class="btn-auth">注 册</button>
+    </form>
+
+    <div class="auth-footer">
+        已有账号？<a href="{{ url_for('auth.login') }}">返回登录</a>
+    </div>
+</div>
+
+<script>
+function sendVerifyCode() {
+    var phone = document.getElementById('phone').value.trim();
+    if (!phone || !/^\d{11}$/.test(phone)) {
+        alert('请输入正确的11位手机号');
+        return;
+    }
+    var btn = document.getElementById('sendCodeBtn');
+    btn.disabled = true;
+    btn.textContent = '发送中...';
+
+    fetch('/auth/send-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: phone })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.ok) {
+            document.getElementById('smsCode').focus();
+            // 倒计时 60 秒后才能重新发送
+            var sec = 60;
+            btn.textContent = sec + 's 后重发';
+            var timer = setInterval(function() {
+                sec--;
+                btn.textContent = sec + 's 后重发';
+                if (sec <= 0) {
+                    clearInterval(timer);
+                    btn.disabled = false;
+                    btn.textContent = '发送验证码';
+                }
+            }, 1000);
+        } else {
+            alert(data.error || '发送失败');
+            btn.disabled = false;
+            btn.textContent = '发送验证码';
+        }
+    })
+    .catch(function() {
+        alert('请求失败，请稍后重试');
+        btn.disabled = false;
+        btn.textContent = '发送验证码';
+    });
+}
+</script>
+{% endblock %}

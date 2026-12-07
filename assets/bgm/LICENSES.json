@@ -1,0 +1,5 @@
+{
+  "version": "1.0",
+  "policy": "仅允许放入明确许可、可再分发的 CC0/CC-BY 音乐；每个文件必须登记 file/title/author/license/source_url/sha256/mood。缺少许可或校验和不匹配的文件会被拒绝使用。",
+  "tracks": []
+}

@@ -1,0 +1,35 @@
+{
+  "topic_id": "jingju",
+  "canonical_topic": "京剧",
+  "aliases": ["京剧", "京戏", "国粹", "Peking opera", "Beijing opera", "jingju"],
+  "dynasty_or_period": "形成于19世纪清代北京，成熟于清末民初",
+  "region": "北京为中心，传播至全国及海外",
+  "summary": "京剧是中国影响最大的戏曲剧种之一，融合唱、念、做、打，行当分生、旦、净、丑，脸谱与程式化表演是其鲜明特征。",
+  "facts": [
+    {"id": "jingju_f1", "statement": "京剧形成于19世纪的北京，融合徽调、汉调等声腔与表演传统。", "source_ids": ["jingju_s1", "jingju_s2"], "confidence": 0.95},
+    {"id": "jingju_f2", "statement": "京剧行当主要分为生、旦、净、丑四大类。", "source_ids": ["jingju_s2"], "confidence": 0.95},
+    {"id": "jingju_f3", "statement": "京剧表演讲究唱、念、做、打四项基本功。", "source_ids": ["jingju_s2"], "confidence": 0.95},
+    {"id": "jingju_f4", "statement": "京剧脸谱以色彩和纹样象征人物性格，如红色多象征忠勇，黑色多象征刚直，白色多象征奸诈。", "source_ids": ["jingju_s2"], "confidence": 0.9},
+    {"id": "jingju_f5", "statement": "2010年，京剧列入联合国教科文组织人类非物质文化遗产代表作名录。", "source_ids": ["jingju_s1"], "confidence": 0.98}
+  ],
+  "sources": [
+    {"id": "jingju_s1", "title": "UNESCO: Peking opera", "url": "https://ich.unesco.org/en/RL/peking-opera-00418", "license": "citation-only", "credibility": "A"},
+    {"id": "jingju_s2", "title": "Encyclopaedia Britannica: Peking opera", "url": "https://www.britannica.com/art/Peking-opera", "license": "citation-only", "credibility": "A"}
+  ],
+  "terminology": [
+    {"term": "生", "pinyin": "shēng", "meaning": "男性角色行当，含老生、小生、武生等。", "avoid": []},
+    {"term": "旦", "pinyin": "dàn", "meaning": "女性角色行当，含青衣、花旦、武旦、老旦等。", "avoid": []},
+    {"term": "净", "pinyin": "jìng", "meaning": "花脸行当，以脸谱和粗犷表演为特征。", "avoid": []},
+    {"term": "丑", "pinyin": "chǒu", "meaning": "喜剧性或机智角色行当，分文丑、武丑。", "avoid": []}
+  ],
+  "misconceptions": [
+    "京剧不等于中国所有戏曲；中国有数百个地方剧种。",
+    "脸谱颜色象征不是绝对规则，不同剧目与人物可能有差异。",
+    "京剧与日本歌舞伎、能剧是不同传统，不能混用视觉元素。"
+  ],
+  "visual_motifs": ["京剧脸谱", "水袖", "靠旗", "髯口", "戏台", "锣鼓", "翎子"],
+  "forbidden_visuals": ["日本歌舞伎", "日本能剧面具", "越南水上木偶", "随意混搭脸谱颜色", "现代时装走秀替代戏服"],
+  "taboos": ["不得把京剧与日本歌舞伎混同", "不得随意编造脸谱寓意"],
+  "bgm_mood": "铿锵、戏韵、锣鼓",
+  "review_status": "curated"
+}

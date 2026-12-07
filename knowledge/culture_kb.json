@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "default_topic": "tea",
+  "topics": [
+    {
+      "topic_id": "tea",
+      "display_name": "中国茶文化",
+      "aliases": ["茶文化", "中国茶", "茶道", "茶艺", "工夫茶", "tea", "tea culture", "chinese tea"],
+      "data_file": "data/tea.json",
+      "bgm_mood": "宁静清雅"
+    },
+    {
+      "topic_id": "hanfu",
+      "display_name": "汉服",
+      "aliases": ["汉服", "汉服文化", "传统服饰", "华服", "hanfu", "han clothing"],
+      "data_file": "data/hanfu.json",
+      "bgm_mood": "典雅舒展"
+    },
+    {
+      "topic_id": "duanwu",
+      "display_name": "端午节",
+      "aliases": ["端午节", "端阳节", "龙舟节", "龙舟", "粽子", "Dragon Boat Festival", "duanwu"],
+      "data_file": "data/duanwu.json",
+      "bgm_mood": "热烈节庆"
+    },
+    {
+      "topic_id": "jingju",
+      "display_name": "京剧",
+      "aliases": ["京剧", "京戏", "国粹", "Peking opera", "Beijing opera", "jingju"],
+      "data_file": "data/jingju.json",
+      "bgm_mood": "铿锵戏韵"
+    },
+    {
+      "topic_id": "calligraphy",
+      "display_name": "中国书法",
+      "aliases": ["书法", "中国书法", "毛笔字", "文房四宝", "calligraphy", "chinese calligraphy", "shufa"],
+      "data_file": "data/calligraphy.json",
+      "bgm_mood": "沉静文雅"
+    },
+    {
+      "topic_id": "architecture",
+      "display_name": "中国古建筑",
+      "aliases": ["中国古建筑", "古建筑", "传统建筑", "中式建筑", "园林", "苏州园林", "chinese architecture", "ancient chinese architecture"],
+      "data_file": "data/architecture.json",
+      "bgm_mood": "宏阔悠远"
+    },
+    {
+      "topic_id": "porcelain",
+      "display_name": "中国瓷器",
+      "aliases": ["瓷器", "中国瓷器", "陶瓷", "青花瓷", "景德镇", "porcelain", "chinese porcelain", "ceramics"],
+      "data_file": "data/porcelain.json",
+      "bgm_mood": "温润匠心"
+    },
+    {
+      "topic_id": "midautumn",
+      "display_name": "中秋节",
+      "aliases": ["中秋节", "中秋", "月饼", "月饼节", "Mid-Autumn Festival", "moon festival", "zhongqiu"],
+      "data_file": "data/midautumn.json",
+      "bgm_mood": "团圆月色"
+    }
+  ]
+}

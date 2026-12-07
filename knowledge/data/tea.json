@@ -1,0 +1,35 @@
+{
+  "topic_id": "tea",
+  "canonical_topic": "中国茶文化",
+  "aliases": ["茶文化", "中国茶", "茶道", "茶艺", "tea", "tea culture", "chinese tea"],
+  "dynasty_or_period": "跨朝代；唐代陆羽《茶经》为系统化标志",
+  "region": "中国西南为茶树原产地；福建、云南、浙江、安徽、广东等地各具名茶与技艺",
+  "summary": "中国茶文化涵盖茶树种植、制茶技艺、冲泡品饮与相关礼俗，强调敬、清、雅、和。",
+  "facts": [
+    {"id": "tea_f1", "statement": "茶树原产于中国西南地区，中国是最早发现和利用茶的国家之一。", "source_ids": ["tea_s2"], "confidence": 0.9},
+    {"id": "tea_f2", "statement": "唐代陆羽所著《茶经》系统总结了茶的采制、器具与品饮方法，陆羽被后世尊为“茶圣”。", "source_ids": ["tea_s2", "tea_s3"], "confidence": 0.95},
+    {"id": "tea_f3", "statement": "2022年，“中国传统制茶技艺及其相关习俗”列入联合国教科文组织人类非物质文化遗产代表作名录。", "source_ids": ["tea_s1"], "confidence": 0.98},
+    {"id": "tea_f4", "statement": "中国茶按加工工艺和发酵程度通常分为绿茶、白茶、黄茶、青茶（乌龙茶）、红茶、黑茶六大类。", "source_ids": ["tea_s2", "tea_s3"], "confidence": 0.95},
+    {"id": "tea_f5", "statement": "潮州工夫茶艺以工夫茶具、沸水冲泡和精细出汤著称，是国家级非物质文化遗产。", "source_ids": ["tea_s3"], "confidence": 0.9}
+  ],
+  "sources": [
+    {"id": "tea_s1", "title": "UNESCO: Traditional tea processing techniques and associated social practices in China", "url": "https://ich.unesco.org/en/RL/traditional-tea-processing-techniques-in-china-01884", "license": "citation-only", "credibility": "A"},
+    {"id": "tea_s2", "title": "Encyclopaedia Britannica: Tea", "url": "https://www.britannica.com/topic/tea", "license": "citation-only", "credibility": "A"},
+    {"id": "tea_s3", "title": "中国非物质文化遗产网：茶相关项目", "url": "https://www.ihchina.cn/", "license": "citation-only", "credibility": "A"}
+  ],
+  "terminology": [
+    {"term": "工夫茶", "pinyin": "gōng fu chá", "meaning": "以精细器具和冲泡流程为特征的茶艺，流行于潮汕、闽南等地。", "avoid": ["功夫茶（非规范写法）"]},
+    {"term": "盖碗", "pinyin": "gài wǎn", "meaning": "由盖、碗、托三部分组成的泡茶器具。", "avoid": []},
+    {"term": "紫砂壶", "pinyin": "zǐ shā hú", "meaning": "江苏宜兴所产陶土制作的茶壶，常用于乌龙茶、普洱茶冲泡。", "avoid": []}
+  ],
+  "misconceptions": [
+    "中国茶并不都加奶加糖；清饮是主流，奶茶是近代以来的另一种消费形态。",
+    "抹茶工艺源于中国唐宋时期的末茶，后传入日本并发展出日本茶道，不能简单说成“日本独有”。",
+    "茶道并非日本专属概念，中国有茶艺、茶礼与工夫茶传统。"
+  ],
+  "visual_motifs": ["紫砂壶", "青瓷盖碗", "茶山云雾", "竹制茶则", "茶汤特写", "中式茶室窗棂", "采茶竹篓"],
+  "forbidden_visuals": ["日式榻榻米茶室", "和服", "日本茶道茶筅特写作为中国茶", "英式三层下午茶架", "现代奶茶塑料杯"],
+  "taboos": ["不得把中国茶艺表现成日本茶道", "不得宣称某一种茶具有未经证实的疗效"],
+  "bgm_mood": "宁静、清雅、留白",
+  "review_status": "curated"
+}

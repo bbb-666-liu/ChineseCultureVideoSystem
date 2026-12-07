@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国文化短视频创作系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- ====== 顶部导航栏 ====== -->
+    <nav class="nav">
+        <div class="nav-brand">
+            <span class="nav-title">中国文化短视频创作系统</span>
+            <span class="nav-subtitle">基于生成式AI · 多语种 · 全自动 · 竖屏9:16</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <a class="nav-link" onclick="openSquare()"><span>&#x1F310;</span> <span>创作广场</span></a>
+            <a class="nav-link" onclick="openFavorites()"><span>&#x2B50;</span> <span>收藏夹</span></a>
+            <a class="nav-link" onclick="openHistory()"><span>&#x1F4CB;</span> <span>任务历史</span></a>
+            <a class="nav-link" onclick="toggleStats()"><span>&#x1F4CA;</span> <span>数据概览</span></a>
+        </div>
+        <div class="nav-right">
+            <button class="theme-toggle" id="themeToggle" title="切换亮色/暗色模式">&#x1F31E;</button>
+            <div class="nav-avatar" id="navAvatar" title="{{ current_user.username }}">{{ current_user.username[0].upper() }}</div>
+            <div class="nav-dropdown" id="navDropdown">
+                <div class="nav-dropdown-header">
+                    <strong>{{ current_user.username }}</strong>
+                    <span>已登录</span>
+                </div>
+                <div class="nav-dropdown-divider"></div>
+                <button class="nav-dropdown-item" onclick="location.href='/auth/logout'">&#x1F6AA; 退出登录</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ====== Toast 通知容器 ====== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ====== 公告弹窗 ====== -->
+    <div class="announce-overlay" id="announceOverlay">
+        <div class="announce-popup">
+            <div class="announce-icon">📢</div>
+            <h3 class="announce-title" id="announceTitle"></h3>
+            <p class="announce-content" id="announceContent"></p>
+            <div class="announce-footer">
+                <span class="announce-timer" id="announceTimer">10 秒后自动关闭</span>
+                <button class="btn-primary" id="announceClose">我知道了</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== 确认弹窗 ====== -->
+    <div class="confirm-overlay" id="confirmOverlay">
+        <div class="confirm-box">
+            <p id="confirmMsg"></p>
+            <div class="confirm-buttons">
+                <button class="btn-cancel" id="confirmCancel">取消</button>
+                <button class="btn-primary" id="confirmOk">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== 视频预览模态 ====== -->
+    <div class="modal-overlay" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <video class="modal-video" id="modalVideo" controls autoplay></video>
+        </div>
+    </div>
+
+    <!-- ====== 主内容区 ====== -->
+    <main class="main">
+        <!-- 左侧面板 -->
+        <section class="panel-left">
+
+            <!-- ====== 创作面板 ====== -->
+            <div class="card operation-card">
+                <div class="card-header">
+                    <span class="card-title"><span class="icon">&#x270F;</span>创作主题</span>
+                </div>
+                <div class="card-body">
+                    <div class="input-row">
+                        <input type="text" id="themeInput" class="theme-input"
+                               placeholder="输入中国传统文化主题..." value="中国茶文化" maxlength="50"
+                               autocomplete="off" />
+                        <button id="generateBtn" class="btn-primary" onclick="startGenerate()">
+                            <span class="spinner-icon"></span>
+                            <span class="btn-text">开始创作</span>
+                        </button>
+                    </div>
+
+                    <!-- 标签条 -->
+                    <div class="tags-row" id="tagsRow">
+                        <div class="tags-scroll" id="tagsScroll">
+                            <span class="tag-item" data-theme="汉服">汉服</span>
+                            <span class="tag-item" data-theme="端午节">端午节</span>
+                            <span class="tag-item" data-theme="京剧">京剧</span>
+                            <span class="tag-item" data-theme="书法">书法</span>
+                            <span class="tag-item" data-theme="中国古建筑">古建筑</span>
+                            <span class="tag-item" data-theme="瓷器">瓷器</span>
+                            <span class="tag-item" data-theme="中国茶文化">茶文化</span>
+                            <span class="tag-item" data-theme="嫦娥">嫦娥</span>
+                            <span class="tag-item" data-theme="中秋节">中秋节</span>
+                        </div>
+                        <button class="tags-toggle" id="tagsToggle" title="收起标签">&#x25B2;</button>
+                    </div>
+
+                    <!-- 高级参数面板 -->
+                    <div class="advance-row">
+                        <button class="advance-toggle" id="advanceToggle" onclick="toggleAdvance()">
+                            <span id="advanceIcon">&#x2699;</span> 高级参数 <span id="advanceArrow">▾</span>
+                        </button>
+                    </div>
+                    <div class="advance-panel hidden" id="advancePanel">
+                        <div class="advance-group">
+                            <label class="advance-label">目标语种</label>
+                            <div class="lang-checks" id="langChecks">
+                                <label class="lang-check"><input type="checkbox" value="zh" checked onchange="updateLangCount()"> 中文</label>
+                                <label class="lang-check"><input type="checkbox" value="en" checked onchange="updateLangCount()"> 英文</label>
+                                <label class="lang-check"><input type="checkbox" value="ja" checked onchange="updateLangCount()"> 日文</label>
+                                <label class="lang-check"><input type="checkbox" value="ko" checked onchange="updateLangCount()"> 韩文</label>
+                                <label class="lang-check"><input type="checkbox" value="fr" checked onchange="updateLangCount()"> 法文</label>
+                                <label class="lang-check"><input type="checkbox" value="es" checked onchange="updateLangCount()"> 西班牙文</label>
+                            </div>
+                            <span class="advance-hint" id="langCountHint">已选 6 / 6 语种</span>
+                        </div>
+                        <div class="advance-group">
+                            <label class="advance-label">镜头与时长</label>
+                            <div class="advance-row-inner">
+                                <label class="advance-sub">镜头数
+                                    <select class="advance-select" id="shotsSelect">
+                                        <option value="3">3 镜</option>
+                                        <option value="4">4 镜</option>
+                                        <option value="5">5 镜</option>
+                                        <option value="6" selected>6 镜</option>
+                                        <option value="7">7 镜</option>
+                                        <option value="8">8 镜</option>
+                                    </select>
+                                </label>
+                                <label class="advance-sub">单镜时长
+                                    <select class="advance-select" id="secondsSelect">
+                                        <option value="4">4 秒</option>
+                                        <option value="5" selected>5 秒</option>
+                                        <option value="6">6 秒</option>
+                                        <option value="8">8 秒</option>
+                                        <option value="10">10 秒</option>
+                                        <option value="12">12 秒</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <span class="advance-hint">失败镜头会按矩阵重试，超限时按配置降级并显式标记。</span>
+                        </div>
+                        <div class="advance-group">
+                            <label class="advance-label">生成质量与预算</label>
+                            <div class="advance-row-inner">
+                                <label class="advance-sub">预算 USD
+                                    <input class="advance-input" id="budgetInput" type="number" min="0" max="12" step="0.1" value="3" style="width:90px;">
+                                </label>
+                                <label class="advance-sub">一致性
+                                    <select class="advance-select" id="consistencySelect">
+                                        <option value="text" selected>纯文生视频</option>
+                                        <option value="chain_last_frame">尾帧串联（需公网资源）</option>
+                                    </select>
+                                </label>
+                                <label class="advance-sub">Provider
+                                    <select class="advance-select" id="providerSelect">
+                                        <option value="agnes" selected>Agnes Video</option>
+                                        <option value="mock">Mock（测试）</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <label class="advance-check"><input type="checkbox" id="degradedSwitch" checked> 允许失败镜头降级（成片标记 degraded）</label>
+                        </div>
+                        <div class="advance-group">
+                            <label class="advance-label">配音设置</label>
+                            <div class="advance-row-inner">
+                                <select class="advance-select" id="voiceSelect">
+                                    <option value="edge">Edge TTS (微软免费)</option>
+                                    <option value="gtts">gTTS (Google备用)</option>
+                                </select>
+                                <label class="advance-sub">音量 <input type="range" id="volumeSlider" min="50" max="150" value="100" oninput="document.getElementById('volumeVal').textContent=this.value+'%'"> <span id="volumeVal">100%</span></label>
+                            </div>
+                        </div>
+                        <div class="advance-group">
+                            <label class="advance-label">字幕与背景音乐</label>
+                            <label class="advance-check"><input type="checkbox" id="subtitleSwitch" checked> 烧录字幕到视频</label>
+                            <label class="advance-check" style="margin-top:6px;">BGM
+                                <select class="advance-select" id="bgmSelect">
+                                    <option value="procedural" selected>程序生成五声音阶</option>
+                                    <option value="library">本地 CC0 曲库</option>
+                                    <option value="off">关闭 BGM</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="advance-group">
+                            <label class="advance-label">水印设置</label>
+                            <label class="advance-check"><input type="checkbox" id="watermarkSwitch" onchange="toggleWatermarkInput()"> 添加文字水印</label>
+                            <input type="text" id="watermarkInput" class="advance-input" placeholder="输入水印文字..." maxlength="30" style="display:none;margin-top:8px;width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-input);color:var(--text-primary);" oninput="document.getElementById('watermarkPreview').textContent=this.value||'(预览)'" />
+                            <span id="watermarkPreview" style="display:none;margin-top:4px;font-size:0.75rem;color:var(--text-muted);"></span>
+                        </div>
+                        <div class="advance-actions">
+                            <button class="btn-sm" onclick="saveTemplate()" title="保存当前参数为模板">&#x1F4BE; 保存为模板</button>
+                            <button class="btn-sm" onclick="loadTemplate()" title="加载已保存的模板">&#x1F4C2; 加载模板</button>
+                            <input type="file" id="templateFile" accept=".json" style="display:none" onchange="handleTemplateLoad(event)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 创作进度区 -->
+            <div class="card progress-card" id="progressCard">
+                <div class="card-header">
+                    <span class="card-title"><span class="icon">&#x1F4CA;</span>创作进度</span>
+                </div>
+                <div class="card-body">
+                    <!-- 全局进度条 -->
+                    <div class="progress-overall">
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+                        </div>
+                        <div class="progress-meta">
+                            <span id="progressPercent">0%</span>
+                            <span id="progressTime">等待开始</span>
+                        </div>
+                    </div>
+
+                    <!-- 六步骤：知识 → 分镜 → 配音 → 镜头 → 合成 → 质检 -->
+                    <div class="progress-steps">
+                        <div class="progress-step" id="step-knowledge" data-step="knowledge">
+                            <span class="step-indicator pending">1</span>
+                            <div class="step-body">
+                                <div class="step-label">文化考据</div>
+                                <div class="step-detail">检索策展知识、事实与视觉禁忌</div>
+                            </div>
+                            <div class="step-tooltip"></div>
+                        </div>
+                        <div class="progress-step" id="step-storyboard" data-step="storyboard">
+                            <span class="step-indicator pending">2</span>
+                            <div class="step-body">
+                                <div class="step-label">脚本分镜</div>
+                                <div class="step-detail">多语种旁白 + 镜头语言 + 转场</div>
+                            </div>
+                            <div class="step-tooltip"></div>
+                        </div>
+                        <div class="progress-step" id="step-prepare" data-step="prepare">
+                            <span class="step-indicator pending">3</span>
+                            <div class="step-body">
+                                <div class="step-label">配音对齐</div>
+                                <div class="step-detail">逐镜 TTS，锁定时长与字幕边界</div>
+                            </div>
+                            <div class="step-tooltip"></div>
+                        </div>
+                        <div class="progress-step" id="step-shots" data-step="shots">
+                            <span class="step-indicator pending">4</span>
+                            <div class="step-body">
+                                <div class="step-label">镜头生成</div>
+                                <div class="step-detail">文生/图生视频，逐镜动态画面</div>
+                            </div>
+                            <div class="step-tooltip"></div>
+                        </div>
+                        <div class="progress-step" id="step-timeline" data-step="timeline">
+                            <span class="step-indicator pending">5</span>
+                            <div class="step-body">
+                                <div class="step-label">时间线合成</div>
+                                <div class="step-detail">转场、混音、字幕烧录与成片</div>
+                            </div>
+                            <div class="step-tooltip"></div>
+                        </div>
+                        <div class="progress-step" id="step-qc" data-step="qc">
+                            <span class="step-indicator pending">6</span>
+                            <div class="step-body">
+                                <div class="step-label">智能质检</div>
+                                <div class="step-detail">规格、动态、响度、同步与降级检查</div>
+                            </div>
+                            <div class="step-tooltip"></div>
+                        </div>
+                    </div>
+
+                    <!-- 任务操作与成本 -->
+                    <div class="job-actions hidden" id="jobActions">
+                        <span class="job-badge" id="jobBadge">任务准备中</span>
+                        <span class="job-cost" id="jobCost"></span>
+                        <button class="btn-sm" id="retryJobBtn" onclick="retryJobAll()" style="display:none;">&#x21BB; 重试失败镜头</button>
+                        <button class="btn-sm danger" id="cancelJobBtn" onclick="cancelJob()" style="display:none;">取消任务</button>
+                    </div>
+
+                    <!-- 镜头网格 -->
+                    <div class="shot-grid hidden" id="shotGrid"></div>
+                </div>
+            </div>
+
+            <!-- ====== 运行日志区 ====== -->
+            <div class="card log-card" id="logCard">
+                <div class="card-header">
+                    <span class="card-title"><span class="icon">📋</span>运行日志</span>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <button class="btn-sm" onclick="document.getElementById('logContainer').innerHTML='';State.logLines=[];" title="清空日志">清空</button>
+                        <button class="log-collapse-btn" id="logCollapseBtn" title="折叠/展开" onclick="document.getElementById('logCard').classList.toggle('collapsed')">▼</button>
+                    </div>
+                </div>
+                <div class="log-toolbar">
+                    <input class="log-search" id="logSearch" placeholder="搜索日志..." oninput="filterLogs()" />
+                    <select class="log-filter" id="logFilter" onchange="filterLogs()">
+                        <option value="all">全部</option>
+                        <option value="INFO">信息</option>
+                        <option value="WARN">警告</option>
+                        <option value="ERROR">错误</option>
+                    </select>
+                    <label class="log-auto-scroll"><input type="checkbox" id="autoScroll" checked /> 自动滚动</label>
+                </div>
+                <div class="log-container" id="logContainer">
+                    <div class="log-line"><span class="log-tag log-tag-system">SYS</span><span class="log-msg">系统就绪，请输入主题开始创作</span><span class="log-time">--:--:--</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 右侧面板 -->
+        <section class="panel-right">
+
+            <!-- 视频结果区 -->
+            <div class="card result-card hidden" id="resultCard">
+                <div class="card-header">
+                    <span class="card-title"><span class="icon">&#x1F3AC;</span>生成结果</span>
+                    <span class="result-summary" id="resultSummary"></span>
+                </div>
+                <div class="result-toolbar hidden" id="resultToolbar">
+                    <button class="btn-sm" onclick="selectAllVideos()">全选</button>
+                    <button class="btn-sm" onclick="batchDownload()">&#x1F4E6; 批量下载</button>
+                    <button class="btn-sm danger" onclick="batchDelete()">批量删除</button>
+                </div>
+                <div class="video-grid" id="videoGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ====== 数据概览 (底部折叠) ====== -->
+    <div style="max-width:1280px;margin:0 auto;width:100%;padding:0 var(--space-lg);" id="statsSection">
+        <div class="stats-bar" id="statsBar" onclick="toggleStats()">
+            <span class="stats-bar-title">&#x1F4CA; 数据概览</span>
+            <span class="stats-toggle">&#x25B2;</span>
+        </div>
+        <div class="stats-panel hidden" id="statsPanel">
+            <div class="stats-grid">
+                <div class="stat-mini"><div class="stat-mini-value" id="statTotalTasks">0</div><div class="stat-mini-label">总任务数</div></div>
+                <div class="stat-mini"><div class="stat-mini-value" id="statTotalVideos">0</div><div class="stat-mini-label">总视频数</div></div>
+                <div class="stat-mini"><div class="stat-mini-value text-success" id="statSuccessRate">0%</div><div class="stat-mini-label">成功率</div></div>
+                <div class="stat-mini"><div class="stat-mini-value text-info" id="statToday">0</div><div class="stat-mini-label">今日产出</div></div>
+            </div>
+            <div class="stats-charts">
+                <div class="chart-box">
+                    <div class="chart-title">语种分布</div>
+                    <div class="chart-bars" id="langChart"></div>
+                </div>
+                <div class="chart-box">
+                    <div class="chart-title">主题产出</div>
+                    <div class="chart-bars" id="themeChart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== 收藏夹侧边栏 ====== -->
+    <div class="sidebar-overlay" id="favOverlay" onclick="closeFavorites()"></div>
+    <div class="sidebar" id="favSidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">&#x2B50; 我的收藏</span>
+            <button class="sidebar-close" onclick="closeFavorites()">&times;</button>
+        </div>
+        <div class="sidebar-body" id="favList">
+            <div style="text-align:center;padding:40px;color:var(--text-muted);">暂无收藏</div>
+        </div>
+    </div>
+
+    <!-- ====== 创作广场侧边栏 ====== -->
+    <div class="sidebar-overlay" id="squareOverlay" onclick="closeSquare()"></div>
+    <div class="sidebar" id="squareSidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">&#x1F310; 创作广场</span>
+            <button class="sidebar-close" onclick="closeSquare()">&times;</button>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="squareSearch" class="log-search" style="width:100%;margin:8px 0;"
+                   placeholder="搜索主题或作者..." oninput="loadSquare()" />
+        </div>
+        <div class="sidebar-body" id="squareList">
+            <div style="text-align:center;padding:40px;color:var(--text-muted);">加载中...</div>
+        </div>
+    </div>
+
+    <!-- ====== 任务历史侧边栏 ====== -->
+    <div class="sidebar-overlay" id="historyOverlay" onclick="closeHistory()"></div>
+    <div class="sidebar" id="historySidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">&#x1F4CB; 任务历史</span>
+            <button class="sidebar-close" onclick="closeHistory()">&times;</button>
+        </div>
+        <div class="sidebar-body" id="historyList">
+            <div style="text-align:center;padding:40px;color:var(--text-muted);">加载中...</div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js?v=4"></script>
+</body>
+</html>

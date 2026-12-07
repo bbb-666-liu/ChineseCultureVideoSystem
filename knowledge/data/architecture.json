@@ -1,0 +1,35 @@
+{
+  "topic_id": "architecture",
+  "canonical_topic": "中国古建筑",
+  "aliases": ["中国古建筑", "古建筑", "传统建筑", "中式建筑", "chinese architecture", "ancient chinese architecture"],
+  "dynasty_or_period": "跨先秦至明清，现存大量明清遗构",
+  "region": "中国各地；北方官式建筑与江南园林、徽派民居、闽南红砖厝等地域类型并存",
+  "summary": "中国古建筑以木构架、榫卯、院落中轴对称和屋顶形式为核心特征，讲究与自然环境的协调。",
+  "facts": [
+    {"id": "arch_f1", "statement": "中国古建筑以木构架体系为主，构件之间常用榫卯连接。", "source_ids": ["arch_s1", "arch_s2"], "confidence": 0.95},
+    {"id": "arch_f2", "statement": "传统建筑群常以院落为单位，沿中轴线对称布局。", "source_ids": ["arch_s1"], "confidence": 0.9},
+    {"id": "arch_f3", "statement": "常见屋顶形式包括庑殿顶、歇山顶、悬山顶、硬山顶和攒尖顶。", "source_ids": ["arch_s2"], "confidence": 0.9},
+    {"id": "arch_f4", "statement": "斗拱是中国木构建筑中承托屋檐、传递荷载的重要构件，兼具结构与装饰作用。", "source_ids": ["arch_s1", "arch_s2"], "confidence": 0.92},
+    {"id": "arch_f5", "statement": "苏州古典园林以“移步换景”、叠山理水、借景框景著称，1997年列入世界文化遗产。", "source_ids": ["arch_s3"], "confidence": 0.95}
+  ],
+  "sources": [
+    {"id": "arch_s1", "title": "Encyclopaedia Britannica: Chinese architecture", "url": "https://www.britannica.com/art/Chinese-architecture", "license": "citation-only", "credibility": "A"},
+    {"id": "arch_s2", "title": "UNESCO: Imperial Palaces of the Ming and Qing Dynasties", "url": "https://whc.unesco.org/en/list/439/", "license": "citation-only", "credibility": "A"},
+    {"id": "arch_s3", "title": "UNESCO: Classical Gardens of Suzhou", "url": "https://whc.unesco.org/en/list/813/", "license": "citation-only", "credibility": "A"}
+  ],
+  "terminology": [
+    {"term": "榫卯", "pinyin": "sǔn mǎo", "meaning": "不用钉子、以凹凸构件咬合的木构连接方式。", "avoid": []},
+    {"term": "斗拱", "pinyin": "dǒu gǒng", "meaning": "柱顶与屋檐之间层层出挑的承托构件。", "avoid": ["斗拱（误写为斗拱）"]},
+    {"term": "庑殿顶", "pinyin": "wǔ diàn dǐng", "meaning": "四面坡、一条正脊四条垂脊的高级屋顶形式。", "avoid": []}
+  ],
+  "misconceptions": [
+    "中国古建筑并非只有皇家宫殿，民居、园林、寺庙、祠堂各有丰富类型。",
+    "日本建筑受中国建筑影响，但鸟居、和式城郭等不是中国古建筑。",
+    "斗拱不是纯装饰，它在结构上承担出檐与荷载传递。"
+  ],
+  "visual_motifs": ["飞檐", "斗拱", "榫卯", "青砖黛瓦", "月洞门", "回廊", "太湖石", "中轴线院落"],
+  "forbidden_visuals": ["日本鸟居", "日本天守阁", "韩国景福宫", "欧式柱式混搭", "现代玻璃幕墙冒充古建"],
+  "taboos": ["不得把日本、韩国传统建筑当作中国古建筑", "不得编造不存在的建筑年代与规制"],
+  "bgm_mood": "宏阔、悠远、庭院感",
+  "review_status": "curated"
+}

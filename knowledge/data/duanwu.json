@@ -1,0 +1,35 @@
+{
+  "topic_id": "duanwu",
+  "canonical_topic": "端午节",
+  "aliases": ["端午节", "端阳节", "龙舟节", "Dragon Boat Festival", "duanwu"],
+  "dynasty_or_period": "农历五月初五；节俗形成跨越先秦至明清",
+  "region": "中国各地；长江中下游与南方水乡龙舟习俗尤为盛行",
+  "summary": "端午节是农历五月初五的传统节日，包含龙舟竞渡、吃粽子、挂艾草菖蒲、佩香囊、系五彩绳等习俗。",
+  "facts": [
+    {"id": "duanwu_f1", "statement": "端午节在农历五月初五，是中国首个入选联合国教科文组织人类非物质文化遗产代表作名录的传统节日。", "source_ids": ["duanwu_s1"], "confidence": 0.95},
+    {"id": "duanwu_f2", "statement": "2009年，中国端午节列入联合国教科文组织人类非物质文化遗产代表作名录。", "source_ids": ["duanwu_s1"], "confidence": 0.98},
+    {"id": "duanwu_f3", "statement": "纪念屈原是端午节流传最广的起源叙事之一，但端午习俗的起源多元，并非只有这一种解释。", "source_ids": ["duanwu_s2"], "confidence": 0.9},
+    {"id": "duanwu_f4", "statement": "粽子以糯米包裹馅料，用粽叶扎成形，南北在甜咸口味与形状上存在差异。", "source_ids": ["duanwu_s2"], "confidence": 0.9},
+    {"id": "duanwu_f5", "statement": "挂艾草与菖蒲、佩香囊、系五彩绳等习俗与夏季驱邪避疫的传统观念有关。", "source_ids": ["duanwu_s2", "duanwu_s3"], "confidence": 0.85}
+  ],
+  "sources": [
+    {"id": "duanwu_s1", "title": "UNESCO: Dragon Boat festival", "url": "https://ich.unesco.org/en/RL/dragon-boat-festival-00273", "license": "citation-only", "credibility": "A"},
+    {"id": "duanwu_s2", "title": "Encyclopaedia Britannica: Dragon Boat Festival", "url": "https://www.britannica.com/topic/Dragon-Boat-Festival", "license": "citation-only", "credibility": "A"},
+    {"id": "duanwu_s3", "title": "中国非物质文化遗产网：端午节", "url": "https://www.ihchina.cn/", "license": "citation-only", "credibility": "A"}
+  ],
+  "terminology": [
+    {"term": "龙舟竞渡", "pinyin": "lóng zhōu jìng dù", "meaning": "多人划龙舟竞速的传统水上活动。", "avoid": []},
+    {"term": "香囊", "pinyin": "xiāng náng", "meaning": "内装香料的布制小袋，端午佩戴。", "avoid": []},
+    {"term": "五彩绳", "pinyin": "wǔ cǎi shéng", "meaning": "端午系于手腕的五色丝线。", "avoid": []}
+  ],
+  "misconceptions": [
+    "端午节并非只与屈原有关，也存在纪念伍子胥、曹娥及驱疫等多元解释。",
+    "韩国江陵端午祭与中国端午节是不同文化传统，不能混为一谈。",
+    "粽子不是端午节唯一食物，各地还有五黄、绿豆糕、雄黄酒等（雄黄酒不宜饮用）。"
+  ],
+  "visual_motifs": ["龙舟", "粽叶", "五彩绳", "香囊", "艾草菖蒲", "水乡河涌", "鼓手"],
+  "forbidden_visuals": ["日本鲤鱼旗", "韩国江陵端午祭场景冒充中国端午", "现代塑料粽子", "把雄黄酒表现成可安全饮用"],
+  "taboos": ["不得把韩国江陵端午祭与中国端午节混同", "不得鼓励饮用雄黄酒"],
+  "bgm_mood": "热烈、节庆、水波",
+  "review_status": "curated"
+}

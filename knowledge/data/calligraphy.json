@@ -1,0 +1,35 @@
+{
+  "topic_id": "calligraphy",
+  "canonical_topic": "中国书法",
+  "aliases": ["书法", "中国书法", "毛笔字", "calligraphy", "chinese calligraphy", "shufa"],
+  "dynasty_or_period": "自商周甲骨文、金文延续至今",
+  "region": "中国及汉字文化圈",
+  "summary": "中国书法以毛笔、墨、纸、砚为工具，通过笔法、结体与章法表达审美与性情，主要书体包括篆、隶、楷、行、草。",
+  "facts": [
+    {"id": "calligraphy_f1", "statement": "中国书法以毛笔书写汉字，讲究笔法、结体、章法与气韵。", "source_ids": ["calligraphy_s1", "calligraphy_s2"], "confidence": 0.95},
+    {"id": "calligraphy_f2", "statement": "传统书体主要包括篆书、隶书、楷书、行书、草书。", "source_ids": ["calligraphy_s2"], "confidence": 0.95},
+    {"id": "calligraphy_f3", "statement": "“文房四宝”指笔、墨、纸、砚。", "source_ids": ["calligraphy_s2"], "confidence": 0.95},
+    {"id": "calligraphy_f4", "statement": "东晋王羲之的《兰亭序》被誉为“天下第一行书”。", "source_ids": ["calligraphy_s2", "calligraphy_s3"], "confidence": 0.9},
+    {"id": "calligraphy_f5", "statement": "2009年，中国书法列入联合国教科文组织人类非物质文化遗产代表作名录。", "source_ids": ["calligraphy_s1"], "confidence": 0.98}
+  ],
+  "sources": [
+    {"id": "calligraphy_s1", "title": "UNESCO: Chinese calligraphy", "url": "https://ich.unesco.org/en/RL/chinese-calligraphy-00216", "license": "citation-only", "credibility": "A"},
+    {"id": "calligraphy_s2", "title": "Encyclopaedia Britannica: Chinese calligraphy", "url": "https://www.britannica.com/art/Chinese-calligraphy", "license": "citation-only", "credibility": "A"},
+    {"id": "calligraphy_s3", "title": "The Metropolitan Museum of Art: Chinese Calligraphy", "url": "https://www.metmuseum.org/toah/hd/chcl/hd_chcl.htm", "license": "citation-only", "credibility": "A"}
+  ],
+  "terminology": [
+    {"term": "行书", "pinyin": "xíng shū", "meaning": "介于楷书与草书之间、书写流畅易识的书体。", "avoid": []},
+    {"term": "章法", "pinyin": "zhāng fǎ", "meaning": "整幅作品中字与字、行与行及留白的布局关系。", "avoid": []},
+    {"term": "文房四宝", "pinyin": "wén fáng sì bǎo", "meaning": "笔、墨、纸、砚。", "avoid": []}
+  ],
+  "misconceptions": [
+    "书法不只是“把字写好看”，还包括笔法、结体、章法与审美传统。",
+    "日本书道与中国书法有交流关系，但不应把日本书道视觉直接当作中国书法。",
+    "书法并非只用黑色墨；朱砂、金墨等也有使用，但主流仍是墨色。"
+  ],
+  "visual_motifs": ["毛笔", "宣纸", "砚台", "墨迹", "印章", "兰亭序", "楷书碑帖"],
+  "forbidden_visuals": ["日本书道榻榻米场景", "阿拉伯书法", "现代硬笔字帖冒充毛笔书法", "乱码伪汉字", "错别字作为画面主体"],
+  "taboos": ["不得把日本书道与中国书法混同", "不得生成无法辨认的伪汉字并宣称是名帖"],
+  "bgm_mood": "沉静、文雅、笔触感",
+  "review_status": "curated"
+}

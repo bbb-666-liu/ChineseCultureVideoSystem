@@ -1,0 +1,35 @@
+{
+  "topic_id": "midautumn",
+  "canonical_topic": "中秋节",
+  "aliases": ["中秋节", "中秋", "月饼节", "Mid-Autumn Festival", "moon festival", "zhongqiu"],
+  "dynasty_or_period": "农历八月十五；赏月习俗源远流长，月饼在明清时期盛行",
+  "region": "中国各地及海外华人社群",
+  "summary": "中秋节在农历八月十五，以赏月、吃月饼、家人团圆为核心，嫦娥奔月、玉兔捣药等神话构成其文化想象。",
+  "facts": [
+    {"id": "midautumn_f1", "statement": "中秋节在农历八月十五，是中国的传统节日之一。", "source_ids": ["midautumn_s1"], "confidence": 0.98},
+    {"id": "midautumn_f2", "statement": "中秋赏月、吃月饼、家人团聚是核心习俗，月饼在明清时期逐渐盛行。", "source_ids": ["midautumn_s1", "midautumn_s2"], "confidence": 0.9},
+    {"id": "midautumn_f3", "statement": "嫦娥奔月、玉兔捣药、吴刚伐桂是中国月亮神话中的常见意象。", "source_ids": ["midautumn_s1"], "confidence": 0.9},
+    {"id": "midautumn_f4", "statement": "中国月饼有广式、苏式、京式、滇式等地域流派，馅料与饼皮差异明显。", "source_ids": ["midautumn_s2"], "confidence": 0.88},
+    {"id": "midautumn_f5", "statement": "2006年，中秋节列入中国国家级非物质文化遗产名录。", "source_ids": ["midautumn_s3"], "confidence": 0.9}
+  ],
+  "sources": [
+    {"id": "midautumn_s1", "title": "Encyclopaedia Britannica: Mid-Autumn Festival", "url": "https://www.britannica.com/topic/Mid-Autumn-Festival", "license": "citation-only", "credibility": "A"},
+    {"id": "midautumn_s2", "title": "中国非物质文化遗产网：中秋节", "url": "https://www.ihchina.cn/", "license": "citation-only", "credibility": "A"},
+    {"id": "midautumn_s3", "title": "中国非物质文化遗产网：国家级非遗名录", "url": "https://www.ihchina.cn/project.html", "license": "citation-only", "credibility": "A"}
+  ],
+  "terminology": [
+    {"term": "月饼", "pinyin": "yuè bǐng", "meaning": "中秋节的圆形糕点，象征团圆。", "avoid": []},
+    {"term": "嫦娥", "pinyin": "Cháng é", "meaning": "中国神话中奔月的仙子。", "avoid": ["常娥"]},
+    {"term": "玉兔", "pinyin": "yù tù", "meaning": "月宫神话中捣药的兔子。", "avoid": []}
+  ],
+  "misconceptions": [
+    "中秋节并非只有中国庆祝，东亚多地有不同形式的中秋习俗，但文化内涵与符号不同。",
+    "月饼并非自古以来就是现代形态，其形制与流行程度经历历史演变。",
+    "嫦娥奔月是神话叙事，不应作为历史事实讲述。"
+  ],
+  "visual_motifs": ["满月", "月饼", "桂花", "灯笼", "玉兔", "庭院赏月", "团圆饭"],
+  "forbidden_visuals": ["日本月见团子", "韩国松饼", "越南中秋灯笼节冒充中国中秋", "现代卡通嫦娥", "把神话当作历史场景"],
+  "taboos": ["不得把日本、韩国、越南中秋习俗与中国中秋节混同", "不得把嫦娥奔月表述为真实历史"],
+  "bgm_mood": "团圆、温柔、月色",
+  "review_status": "curated"
+}
