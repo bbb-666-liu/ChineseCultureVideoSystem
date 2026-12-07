@@ -1,6 +1,16 @@
+<p align="center">
+  <img src="assets/banner.png" alt="中国文化短视频系统 · 作者：刘逸斌 · 版权所有 © 2026" width="100%">
+</p>
+
+<p align="center">
+  <strong>作者：刘逸斌</strong> ｜ 版权所有 © 2026 刘逸斌 · All Rights Reserved
+</p>
+
+---
+
 # 基于生成式 AI 的多语种中国文化短视频创作系统
 
-**版本**: V3.0（镜头级动态视频） | **技术栈**: Python 3.12 + Flask + SQLite + ffmpeg
+**版本**: V3.0（镜头级动态视频） | **技术栈**: Python 3.12 + Flask + SQLite + ffmpeg | **作者**: 刘逸斌
 
 输入一个中国文化主题，系统自动完成：
 
@@ -246,3 +256,15 @@ res/jobs/        任务隔离产物
 - 不抓取网络图片/视频/音乐；默认纯文生视频，不引入外部参考图。
 - 字体随项目分发 OFL 授权的 Noto Sans SC（`assets/fonts/NotoSansSC-Regular.otf` + `OFL.txt`），缺失时才回退系统字体；BGM 必须带 `LICENSES.json` 或使用程序生成。
 - 生成内容带 AI 披露与 `provenance.json`；`needs_review/degraded` 在后台高亮。
+
+---
+
+<div align="center">
+
+**基于生成式 AI 的多语种中国文化短视频创作系统**
+
+作者：刘逸斌 · 版权所有 © 2026 刘逸斌 · All Rights Reserved
+
+<sub>本仓库代码、文档与生成资产版权归刘逸斌所有，未经书面许可不得复制、修改或再分发。</sub>
+
+</div>
